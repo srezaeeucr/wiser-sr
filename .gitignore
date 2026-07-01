@@ -1,0 +1,14 @@
+data/
+outputs/
+model_histories/
+*.fits
+*.fit
+*.fits.gz
+*.npy
+*.npz
+*.h5
+*.hdf5
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

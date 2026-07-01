@@ -1,0 +1,23 @@
+{
+    "model": {
+        "model_path": "./model_histories/model_v7/training_output_v7/checkpoints/best_model_v2.h5",
+        "training_config_path": "./model_histories/model_v7/training_output_v7/models/model_config_v2.json",
+        "normalization_path": "./model_histories/model_v6/processed_data_v6/normalization_params.npz",
+        "_comment_training_config": "Snapshot of train_config.json saved at training time. Eval reads source_threshold from here so it cannot drift out of sync with the trained model. Optional — if omitted, eval derives it as <model_path>/../../models/model_config_v2.json."
+    },
+    
+    "data": {
+        "test_data_path": "./model_histories/model_v6/processed_data_v6/test_data.npz",
+        "_comment": "Path to preprocessed test data"
+    },
+    
+    "output": {
+        "eval_dir": "./model_histories/model_v7/evaluation_results_v7_30",
+        "_comment": "Output directory for evaluation results"
+    },
+    
+    "visualization": {
+        "n_samples": 30,
+        "_comment": "Number of sample comparisons to generate"
+    }
+}
