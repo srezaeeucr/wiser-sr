@@ -10,6 +10,10 @@ overlap. The motivation is straightforward: WISE provides *all*-sky coverage at
 fields that Spitzer pointed observations could reach. A model trained on the
 overlap can, in principle, be applied wherever WISE data exist.
 
+The accompanying paper is available at
+[arXiv:2607.14295](https://arxiv.org/abs/2607.14295); please cite it if you use
+this code or the trained models.
+
 ## Method
 
 The core network is an Enhanced Residual Channel Attention Network (Enhanced
