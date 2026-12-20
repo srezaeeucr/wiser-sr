@@ -10,9 +10,10 @@ overlap. The motivation is straightforward: WISE provides *all*-sky coverage at
 fields that Spitzer pointed observations could reach. A model trained on the
 overlap can, in principle, be applied wherever WISE data exist.
 
-The accompanying paper is available at
-[arXiv:2607.14295](https://arxiv.org/abs/2607.14295); please cite it if you use
-this code or the trained models.
+The accompanying paper is accepted for publication in The Astrophysical
+Journal and is available at
+[arXiv:2607.14295](https://arxiv.org/abs/2607.14295). Please cite it if you
+use this code or the trained models.
 
 ## Method
 
@@ -21,23 +22,27 @@ RCAN), adapted from the RCAN architecture of Zhang et al. (2018) for the
 low-resolution, source-crowded cutouts *typical* of deep COSMOS imaging. We
 train it with a source-focused composite loss that combines a weighted Huber
 term, a structural-similarity term, and a spatial-gradient term, together with
-progressive supervision at intermediate output scales. The training sample
-comprises ~390,000 paired cutouts drawn uniformly within the WISE/Spitzer
-overlap, of which 83,592 are held out for testing and carry all reported metrics.
+progressive supervision at intermediate output scales. The training sample comprises
+~368,000 paired cutouts drawn uniformly within the WISE/Spitzer overlap, with
+53,031 held out for testing. Train, validation and test are split by sky
+position rather than by catalog source, with a buffer between the regions, so
+no test cutout shares a pixel with any training cutout. See
+`src/make_disjoint_split.py`.
 
 ## Results
 
-On the held-out test set the model achieves a mean SSIM of ~0.51, and recovers
-central-source aperture peak flux to a median relative error of ~20% and
-integrated aperture flux to ~11%, a factor of ~1.5-2 improvement over bicubic
-and bilinear interpolation and ~3x on the brightest quartile of test sources. At
-the 3-5" separations where WISE blends sources that Spitzer resolves, the model
-recovers ~35% of Spitzer-detectable source peaks, compared with ~9% for bicubic
-upsampling. These results suggest that the model performs genuine resolution
-enhancement and source deblending rather than simple sharpening, although we
-caution that the characteristic failure mode is an oversmoothing of source
-profiles that biases integrated-flux measurements upward. A companion paper
-(Rezaee et al., in preparation) describes the framework and its evaluation in full.
+On the held-out test set the model achieves a mean SSIM of ~0.43, and recovers
+aperture flux at the central catalog position to a median relative error of
+~27% on the peak aperture and ~16% on the integrated aperture, a factor of
+~1.1-1.4 improvement over bicubic and bilinear interpolation. The gain reaches
+~1.9x on the faint half of the test set. At the 3-5" separations where WISE
+blends sources that Spitzer resolves, the model recovers ~36% of
+Spitzer-detectable source peaks, compared with ~9% for bicubic upsampling, and
+reaches 50% recall at a peak flux of 19 uJy against 51 uJy for bicubic. These
+results suggest that the model performs genuine resolution enhancement and
+source deblending rather than simple sharpening, although we caution that the
+characteristic failure mode is an oversmoothing of source profiles that
+redistributes flux from source cores into the surrounding wings.
 
 ## Repository layout
 
@@ -52,6 +57,7 @@ The stages are run in order, each consuming the outputs of the previous one:
 
     python src/create_paired_dataset.py     --config configs/pairwise_data_config.json
     python src/preprocess_data.py           --config configs/preprocess_config.json
+    python src/make_disjoint_split.py       --processed ./model_histories/processed_data
     python src/train_super_resolution.py    --config configs/train_config.json
     python src/evaluate_super_resolution.py --config configs/eval_config.json
 
@@ -69,6 +75,6 @@ products under `./data/`, which is deliberately excluded from version control.
 
 ## Citation
 
-If you make use of this code, please cite the companion paper (Rezaee et al., in
-preparation) and the RCAN architecture on which the network is based (Zhang et
-al. 2018).
+If you make use of this code, please cite the companion paper (Rezaee et al.
+2026, ApJ, accepted) and the RCAN architecture on which the network is based
+(Zhang et al. 2018).
