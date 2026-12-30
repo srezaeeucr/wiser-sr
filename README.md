@@ -10,8 +10,9 @@ overlap. The motivation is straightforward: WISE provides *all*-sky coverage at
 fields that Spitzer pointed observations could reach. A model trained on the
 overlap can, in principle, be applied wherever WISE data exist.
 
-The accompanying paper is accepted for publication in The Astrophysical
-Journal and is available at
+The accompanying paper is published in The Astrophysical Journal,
+[ApJ 1014, 83 (2027)](https://doi.org/10.3847/1538-4357/aec6a5), and a
+preprint is available at
 [arXiv:2607.14295](https://arxiv.org/abs/2607.14295). Please cite it if you
 use this code or the trained models.
 
@@ -75,6 +76,11 @@ products under `./data/`, which is deliberately excluded from version control.
 
 ## Citation
 
-If you make use of this code, please cite the companion paper (Rezaee et al.
-2026, ApJ, accepted) and the RCAN architecture on which the network is based
-(Zhang et al. 2018).
+If you make use of this code, please cite the companion paper and the RCAN
+architecture on which the network is based (Zhang et al. 2018).
+
+    Rezaee, S., Hemmati, S., Mobasher, B., Reddy, N. A., Fetherolf, T.,
+    de la Vega, A., Moharrami Allafi, N., & Miri, S. 2027,
+    Enhancing WISE Infrared Imaging to Spitzer Resolution Using Deep
+    Learning Superresolution, ApJ, 1014, 83,
+    doi:10.3847/1538-4357/aec6a5
